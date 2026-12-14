@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installed as .git/hooks/pre-push: refuse a push when the scan finds anything.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+python -X utf8 tools/scan.py --history || { echo "pre-push: скан нашёл запретное — отправка отменена"; exit 1; }
+python tests/test_installer.py >/dev/null || { echo "pre-push: тесты не прошли — отправка отменена"; exit 1; }

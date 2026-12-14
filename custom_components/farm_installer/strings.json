@@ -1,0 +1,116 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Farm installer",
+        "description": "Enter the farm key. The installer checks access, downloads a release, verifies checksums and lays out Farm. You restart afterwards.",
+        "data": {
+          "source": "Release address",
+          "fallback": "Fallback address (may be empty)",
+          "key": "Farm key"
+        },
+        "data_description": {
+          "source": "Default: Farm's private releases on GitHub.",
+          "fallback": "Used when the main address fails.",
+          "key": "Read-only key you were given (starts with github_pat_). Stored in this integration."
+        }
+      },
+      "channel": {
+        "title": "Release channel",
+        "description": "Access OK ({source}). Stable: {stable}. Early: {early}.",
+        "data": {
+          "channel": "Channel"
+        }
+      }
+    },
+    "progress": {
+      "install": "Downloading, verifying checksums, laying out files…"
+    },
+    "error": {
+      "key_format": "Invalid key: this is not a GitHub token. Copy it whole, it starts with github_pat_.",
+      "key_rejected": "The key is revoked or expired (GitHub does not accept it; also happens when it was not copied whole). Ask for a new key.",
+      "no_access": "No access to the releases: the key cannot read this address (not issued for farm-releases or without Contents: Read), or the release address is wrong.",
+      "no_key": "No access to the releases: enter the key.",
+      "rate_limit": "GitHub is limiting requests from this address for now. Try again in an hour.",
+      "no_connection": "Cannot reach the release address. Check the internet connection and the address.",
+      "bad_address": "Release address not recognised: use owner/repository, a https://github.com/… link or a https://… folder (http only without a key).",
+      "no_release": "No release of this channel at the address.",
+      "bad_release": "The release is damaged or of another format. Nothing was changed.",
+      "sha_mismatch": "A checksum did not match (file replaced or downloaded partly). Nothing was changed.",
+      "install_failed": "Could not lay out the files; the previous Farm is in place. See the Home Assistant log.",
+      "ha_too_old": "This release needs a newer Home Assistant. Update Home Assistant and try again."
+    },
+    "abort": {
+      "key_format": "Invalid key: this is not a GitHub token. Copy it whole, it starts with github_pat_.",
+      "key_rejected": "The key is revoked or expired (GitHub does not accept it; also happens when it was not copied whole). Ask for a new key.",
+      "no_access": "No access to the releases: the key cannot read this address (not issued for farm-releases or without Contents: Read), or the release address is wrong.",
+      "no_key": "No access to the releases: enter the key.",
+      "rate_limit": "GitHub is limiting requests from this address for now. Try again in an hour.",
+      "no_connection": "Cannot reach the release address. Check the internet connection and the address.",
+      "bad_address": "Release address not recognised: use owner/repository, a https://github.com/… link or a https://… folder (http only without a key).",
+      "no_release": "No release of this channel at the address.",
+      "bad_release": "The release is damaged or of another format. Nothing was changed.",
+      "sha_mismatch": "A checksum did not match (file replaced or downloaded partly). Nothing was changed.",
+      "install_failed": "Could not lay out the files; the previous Farm is in place. See the Home Assistant log.",
+      "ha_too_old": "This release needs a newer Home Assistant. Update Home Assistant and try again."
+    },
+    "create_entry": {
+      "default": "Farm {version} is laid out. Restart Home Assistant to start it: Settings → Repairs."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Addresses and key",
+        "description": "New key, another release address or channel. Access is checked before saving.",
+        "data": {
+          "source": "Release address",
+          "fallback": "Fallback address (may be empty)",
+          "key": "Farm key",
+          "channel": "Channel"
+        },
+        "data_description": {
+          "source": "Default: Farm's private releases on GitHub.",
+          "fallback": "Used when the main address fails.",
+          "key": "Read-only key you were given (starts with github_pat_). Stored in this integration; leave empty to keep it."
+        }
+      }
+    },
+    "error": {
+      "key_format": "Invalid key: this is not a GitHub token. Copy it whole, it starts with github_pat_.",
+      "key_rejected": "The key is revoked or expired (GitHub does not accept it; also happens when it was not copied whole). Ask for a new key.",
+      "no_access": "No access to the releases: the key cannot read this address (not issued for farm-releases or without Contents: Read), or the release address is wrong.",
+      "no_key": "No access to the releases: enter the key.",
+      "rate_limit": "GitHub is limiting requests from this address for now. Try again in an hour.",
+      "no_connection": "Cannot reach the release address. Check the internet connection and the address.",
+      "bad_address": "Release address not recognised: use owner/repository, a https://github.com/… link or a https://… folder (http only without a key).",
+      "no_release": "No release of this channel at the address.",
+      "bad_release": "The release is damaged or of another format. Nothing was changed.",
+      "sha_mismatch": "A checksum did not match (file replaced or downloaded partly). Nothing was changed.",
+      "install_failed": "Could not lay out the files; the previous Farm is in place. See the Home Assistant log.",
+      "ha_too_old": "This release needs a newer Home Assistant. Update Home Assistant and try again."
+    }
+  },
+  "selector": {
+    "channel": {
+      "options": {
+        "stable": "Stable",
+        "early": "Early"
+      }
+    }
+  },
+  "issues": {
+    "restart_required": {
+      "title": "Restart required: Farm {version} laid out",
+      "fix_flow": {
+        "step": {
+          "confirm_restart": {
+            "title": "Restart Home Assistant?",
+            "description": "Farm {version} is laid out; it starts after a restart (1–3 minutes).",
+            "submit": "Restart"
+          }
+        }
+      }
+    }
+  }
+}
