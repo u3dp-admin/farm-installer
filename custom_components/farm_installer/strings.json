@@ -2,7 +2,7 @@
   "config": {
     "step": {
       "user": {
-        "title": "Farm installer",
+        "title": "U3DP FARM installer",
         "description": "Enter the farm key. The installer checks access, downloads a release, verifies checksums and lays out Farm. You restart afterwards.",
         "data": {
           "source": "Release address",

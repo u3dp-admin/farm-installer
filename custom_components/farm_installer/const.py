@@ -6,6 +6,7 @@ below are a small contract: do not rename them.
 """
 
 DOMAIN = "farm_installer"
+TITLE = "Установщик U3DP FARM"  # visible name (owner, 2026-12-14); the domain stays
 
 # Config entry data (read by the Farm updater)
 CONF_SOURCE = "source"            # release address: "owner/repo", GitHub URL or https folder

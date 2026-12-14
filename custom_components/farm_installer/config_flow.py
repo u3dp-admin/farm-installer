@@ -1,4 +1,4 @@
-"""Wizard «Установщик Farm»: addresses + key → access check → channel → install."""
+"""Wizard «Установщик U3DP FARM»: addresses + key → access check → channel → install."""
 
 from __future__ import annotations
 
@@ -36,6 +36,7 @@ from .const import (
     DEFAULT_SOURCE,
     DOMAIN,
     RESTART_ISSUE,
+    TITLE,
 )
 from .core import download_and_install, find
 from .layout import LayoutError
@@ -215,7 +216,7 @@ class FarmInstallerFlow(ConfigFlow, domain=DOMAIN):
             translation_placeholders={"version": version},
         )
         return self.async_create_entry(
-            title="Установщик Farm",
+            title=TITLE,
             data={
                 **self._data,
                 CONF_INSTALLED: version,
@@ -244,7 +245,7 @@ class FarmInstallerOptions(OptionsFlow):
             except SourceError as err:
                 errors["base"] = _error_key(err, data[CONF_KEY])
             else:
-                self.hass.config_entries.async_update_entry(entry, data={**entry.data, **data})
+                self.hass.config_entries.async_update_entry(entry, data={**entry.data, **data}, title=TITLE)
                 return self.async_create_entry(data={})
         defaults = {**entry.data, **(user_input or {})}
         schema = _addr_schema(defaults).extend(_channel_schema(defaults.get(CONF_CHANNEL, CHANNEL_STABLE)).schema)

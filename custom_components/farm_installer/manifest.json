@@ -1,6 +1,6 @@
 {
   "domain": "farm_installer",
-  "name": "Установщик Farm",
+  "name": "Установщик U3DP FARM",
   "codeowners": [],
   "config_flow": true,
   "dependencies": ["repairs"],
@@ -9,5 +9,5 @@
   "iot_class": "cloud_polling",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
